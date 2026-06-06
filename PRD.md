@@ -1,98 +1,108 @@
-# PRD — La Chaza Radio: Experiencia Web Inmersiva
+# PRD — La Chaza Radio: MVP de Validación Técnica
+
+## Propósito de este MVP
+
+Este documento define el alcance mínimo de la primera versión de La Chaza Radio. El objetivo **no es lanzar un producto terminado**: es validar la viabilidad técnica del concepto central —tracking facial + overlay 3D + audio en el navegador— y generar estimaciones confiables de esfuerzo y costo para un desarrollo de producción posterior.
+
+Al completar este MVP se deberán poder responder:
+
+- ¿Funciona la combinación cámara + MediaPipe + WebGL en hardware de gama media sin saturar la CPU?
+- ¿Puede un modelo 3D posicionarse de forma convincente sobre el rostro del usuario en tiempo real?
+- ¿Reproduce el audio sin interrupciones bajo esa carga combinada?
+
+---
 
 ## Alcance
 
-La Chaza Radio será una experiencia web interactiva accesible desde navegadores modernos en dispositivos de escritorio y móviles con acceso a cámara. La aplicación tendrá como propósito principal permitir que los usuarios exploren contenidos sonoros de La Radio en Acción mediante una interfaz inmersiva basada en visión por computador y elementos gráficos superpuestos sobre la imagen de cámara.
+La experiencia corre íntegramente en el navegador (Chrome, versión actual) en dispositivos de escritorio con cámara. El usuario activa su cámara, un sistema de seguimiento facial superpone auriculares virtuales sobre su rostro, y puede explorar y reproducir una colección pequeña de piezas sonoras.
 
-La experiencia comenzará con una pantalla de bienvenida que introduce brevemente el proyecto y solicita autorización para acceder a la cámara del dispositivo. Una vez concedido el permiso, se activará el sistema de seguimiento facial y se visualizará un modelo tridimensional de auriculares alineado con la cabeza del usuario en tiempo real.
+### Incluido en este MVP
 
-Sobre la imagen de cámara se desplegará una interfaz gráfica que permitirá navegar entre una colección curada de piezas sonoras. Cada pieza estará representada mediante elementos visuales interactivos que faciliten la exploración y selección del contenido. El usuario podrá reproducir, pausar y cambiar de audio sin abandonar la experiencia principal.
+- Pantalla de bienvenida con botón para iniciar y solicitud de permiso de cámara
+- Feed de cámara en vivo con modelo 3D de auriculares alineado al rostro en tiempo real
+- Navegador de 3–5 piezas sonoras con controles de play/pause y cambio de pieza
+- Experiencia alternativa funcional cuando el usuario deniega el acceso a cámara (mismas piezas, sin tracking)
 
-La primera versión del proyecto contempla exclusivamente la reproducción de contenidos preexistentes suministrados por La Radio en Acción. No se incluye creación de cuentas, personalización de perfiles, almacenamiento de progreso, funcionalidades sociales, comentarios, grabación de audio ni transmisión en vivo. Tampoco se contempla el uso de realidad aumentada nativa ni aplicaciones móviles dedicadas; toda la experiencia deberá ejecutarse desde el navegador.
+### Fuera del alcance de este MVP
 
-El sistema deberá funcionar adecuadamente en las versiones recientes de Chrome, Edge, Safari y Firefox, priorizando una experiencia fluida en dispositivos con soporte para las APIs de cámara (getUserMedia) y aceleración gráfica compatible con WebGL.
+- Cuentas de usuario, autenticación o perfiles
+- Almacenamiento de progreso o marcadores
+- Funcionalidades sociales, comentarios o compartir
+- Grabación de audio o transmisión en vivo
+- Aplicaciones móviles o layout responsive
+- Compatibilidad con Safari, Firefox o Edge
+- Accesibilidad completa (WCAG)
+- CDN, backend, base de datos o analytics
+- Diseño visual final o identidad de marca
 
 ---
 
-## Flujos de Usuario
+## Flujos de usuario
 
 ### Flujo principal
 
-El usuario accede a la landing page y encuentra una breve introducción a la experiencia.
+1. Usuario accede al sitio y encuentra una breve introducción
+2. Hace clic en "Iniciar"
+3. El navegador solicita permiso de cámara
+4. Usuario concede el permiso → feed de cámara activo, auriculares 3D visibles sobre el rostro
+5. Interfaz de navegación sonora visible sobre la imagen
+6. Usuario selecciona una pieza → audio se reproduce
+7. Usuario puede pausar, reanudar o cambiar de pieza
+8. Experiencia termina cuando el usuario cierra la página
 
-Selecciona la opción para comenzar.
+### Flujo alternativo: cámara denegada
 
-El sistema solicita permiso para utilizar la cámara.
-
-Una vez autorizado el acceso, se activa la vista de cámara y comienza el seguimiento facial.
-
-Los auriculares virtuales aparecen posicionados sobre el rostro del usuario.
-
-La interfaz de navegación sonora se despliega sobre la imagen.
-
-El usuario explora las piezas disponibles.
-
-Selecciona una experiencia sonora.
-
-El audio comienza a reproducirse.
-
-Durante la reproducción, el usuario puede:
-
-* Pausar o reanudar el audio.
-* Cambiar a otra pieza sonora.
-* Regresar a la navegación principal.
-* Continuar explorando otros contenidos.
-
-La experiencia concluye cuando el usuario abandona la página o cierra la sesión.
-
-### Flujo alternativo: acceso a cámara denegado
-
-El usuario accede a la experiencia.
-
-El navegador solicita acceso a la cámara.
-
-El usuario rechaza el permiso.
-
-El sistema presenta una alternativa de navegación sin seguimiento facial ni superposición de auriculares.
-
-El usuario puede continuar explorando y reproduciendo los contenidos sonoros mediante una interfaz simplificada.
+1. Usuario rechaza el permiso de cámara
+2. Sistema muestra lista de piezas sonoras y reproductor estándar (sin tracking, sin 3D)
+3. Mismas piezas disponibles, mismos controles
 
 ### Flujo alternativo: dispositivo no compatible
 
-El sistema detecta ausencia de soporte para cámara, WebRTC o capacidades gráficas mínimas.
-
-Se presenta una versión degradada de la experiencia basada únicamente en navegación y reproducción de audio.
+El sistema detecta ausencia de soporte para cámara o WebGL y presenta directamente la experiencia degradada de audio.
 
 ---
 
-## Criterios de Éxito
+## Criterios de aceptación
 
-El proyecto se considerará exitoso si logra que la tecnología de cámara y seguimiento facial funcione como una mediación natural para incentivar la exploración sonora, sin convertirse en el foco principal de la experiencia.
+### Iteración 1 — Cámara + Tracking + Overlay placeholder
 
-### Criterios funcionales
+- Un objeto 3D (cubo de color) sigue visiblemente el rostro al mover la cabeza (latencia < 1 s)
+- FPS en Chrome > 24 en laptop de prueba
+- CPU en Chrome Task Manager < 80% con cámara + ML + WebGL activos
 
-* La activación de cámara ocurre correctamente en navegadores compatibles.
-* El modelo de auriculares se posiciona de forma estable sobre el usuario.
-* La navegación entre contenidos es fluida y comprensible.
-* Los audios se reproducen sin interrupciones atribuibles a la interfaz.
-* Existe una experiencia alternativa funcional para usuarios que no concedan permisos de cámara.
+### Iteración 2 — Modelo de auriculares real
 
-### Criterios de experiencia
+- Modelo `audifonos.glb` visible "sobre" la cabeza en ≥ 80% del tiempo de sesión
+- Sin drift visible al rotar la cabeza ±30 grados
+- Test con 3 personas, 90 segundos cada una
 
-* El usuario comprende en menos de 30 segundos cómo interactuar con la plataforma.
-* La relación entre imagen personal, auriculares virtuales y escucha resulta intuitiva.
-* La experiencia comunica claramente la identidad experimental y sonora de La Radio en Acción.
-* La interacción fomenta la exploración de múltiples contenidos en una misma sesión.
+### Iteración 3 — Audio + integración completa
 
-### Métricas sugeridas
+- Las 3 piezas (`PROMOSangreFeySustancia.mp3`, `PROMOentreBIENESyRAICES.mp3`, `PROMOlaSalaenlaRadio.mp3`) reproducen hasta el final sin glitches, pops ni pausas involuntarias
+- FPS no cae por debajo de 18 con audio activo
+- Cambio de pieza sin recargar la página
+- Experiencia de fallback (cámara denegada) reproduce las mismas piezas correctamente
+- CPU < 85% con todos los sistemas activos simultáneamente
 
-* Porcentaje de usuarios que aceptan el acceso a cámara.
-* Tiempo promedio de permanencia en la experiencia.
-* Número promedio de piezas sonoras reproducidas por sesión.
-* Porcentaje de usuarios que reproducen más de un contenido.
-* Tasa de finalización de escuchas.
-* Porcentaje de usuarios que continúan utilizando la experiencia después de la primera reproducción.
+---
 
-### Criterio narrativo principal
+## Métricas de validación (MVP)
 
-Al finalizar la experiencia, el usuario debe percibir que no ha utilizado simplemente un reproductor de audio en una página web, sino que ha participado en un dispositivo de escucha diseñado para explorar el universo sonoro de La Radio en Acción.
+Para este MVP las métricas son funcionales, no de negocio. No existe backend para registrar datos de usuario.
+
+- La cámara se activa correctamente en el flujo principal
+- El overlay 3D es visualmente creíble (criterio cualitativo, evaluado por el equipo)
+- El audio se reproduce sin errores perceptibles
+- El fallback es funcional para quien no concede permisos
+
+Las métricas de negocio (tasa de aceptación de cámara, tiempo de sesión, piezas por sesión, tasa de finalización) son objetivos de producción y requieren instrumentación con backend.
+
+---
+
+## Lo que este MVP no define
+
+- Diseño visual final ni sistema de diseño
+- Identidad de marca digital (tipografía, colores, motion)
+- Contenido editorial definitivo de las piezas sonoras
+- Estrategia de distribución o marketing
+- Modelo de negocio o monetización
