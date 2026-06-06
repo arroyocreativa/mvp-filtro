@@ -1,0 +1,25 @@
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  gap: 1.5rem;
+  background: #000;
+  text-align: center;
+  padding: 2rem;
+}
+
+.logo {
+  width: min(200px, 50vw);
+  height: auto;
+  opacity: 0.8;
+}
+
+.message {
+  font-size: 1rem;
+  color: #aaa;
+  max-width: 320px;
+  line-height: 1.5;
+}

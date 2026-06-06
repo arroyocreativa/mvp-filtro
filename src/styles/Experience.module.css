@@ -1,0 +1,34 @@
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirror for natural selfie view */
+  transform: scaleX(-1);
+  z-index: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Pass clicks through to elements below/above */
+  pointer-events: none;
+}
+
+.navigator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
