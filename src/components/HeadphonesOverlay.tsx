@@ -73,7 +73,7 @@ export default function HeadphonesOverlay({ landmarksRef }: HeadphonesOverlayPro
     const dist = THREE.MathUtils.clamp(DIST_SCALE / ipdNorm, 2, 12)
 
     const targetPos = camera.position.clone().addScaledVector(rayDir, dist)
-    const yawAngle  = Math.atan2(earRight.y - earLeft.y, earRight.x - earLeft.x)
+    const yawAngle  = -Math.atan2(earRight.y - earLeft.y, earRight.x - earLeft.x)
     const targetScale = dist * MODEL_SCALE * ipdNorm
 
     groupRef.current.position.lerp(targetPos, LERP_FACTOR)
